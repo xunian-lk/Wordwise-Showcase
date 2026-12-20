@@ -28,8 +28,6 @@
 
 I owned the product problem, positioning, information architecture, interaction design, knowledge granularity, priorities, scope boundaries, acceptance criteria and release decisions. GPT and Codex assisted analysis, design exploration, content workflows, implementation, debugging and validation. I decomposed tasks, reviewed alternatives and tested the experience before authorizing releases; **I do not claim to have hand-written every line of code.**
 
-My background combines undergraduate study in Information and Computing Science with master's study in Educational Psychology at The University of Queensland. This case supports my applications for **AI Product Manager** and **AI Presales / Solutions** roles through evidence of product judgment, technical understanding and delivery ownership.
-
 Wordwise is **AI-assisted product development**, not an AI-native application with a runtime LLM. No market survey, interview programme, revenue, adoption growth or learning-outcome study is claimed.
 
 ## Live demo
