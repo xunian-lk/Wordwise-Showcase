@@ -47,6 +47,7 @@ import {
   recordReview,
   reviewed,
   percent,
+  exposureStatus,
   chapterItems,
   sourceItems,
   type State,
@@ -239,7 +240,7 @@ function Header() {
       </div>
       <div className="demo-label">
         <span>SHOWCASE DEMO</span> Original sample content · local demo records
-        · no account required
+        · no account required <Link to="/tour">Quick Tour <ArrowRight size={13} /></Link>
       </div>
     </header>
   );
@@ -972,12 +973,12 @@ function Review() {
     return (
       <section>
         <Heading
-          title="A little more familiar."
-          copy="Review is a chance to reconnect, not a mastery score."
+          title="Round complete."
+          copy="Reviewed means revisited, not answered correctly or mastered."
         />
         <div className="completion">
           <p>
-            <strong>{valid.length}</strong> valid reviews
+            Reviewed items this round: <strong>{valid.length}</strong>
           </p>
           <p>
             <strong>{skipped.length}</strong> skipped
@@ -1051,7 +1052,7 @@ function Review() {
           >
             {state.revisit.includes(i.id) ? "Remove from Revisit" : "Revisit"}
           </button>
-          <span>Keep a gentle reminder for later.</span>
+          <span>Revisit is a reminder, independent of viewed and reviewed status.</span>
         </div>
         <div className="review-nav">
           <button
@@ -1109,7 +1110,7 @@ function Review() {
               <p className="secondary">
                 {m === "refresh"
                   ? "Read the expression and its context again."
-                  : "Retrieve an expression before revealing the reference."}
+                  : "Recall in your own words, then reveal a reference. No answer is graded."}
               </p>
               <p className="review-count">
                 <strong>{count}</strong>{" "}
@@ -1125,7 +1126,7 @@ function Review() {
       {!state.seen.length && (
         <p className="sample-note">
           Read a learning card for a moment to make it available here. Page
-          turns alone do not count.
+          turns alone do not count. <Link to="/learn/flexible-plans?start=1">Read a sample</Link> or <Link to="/tour">take the Quick Tour</Link>.
         </p>
       )}
     </section>
@@ -1224,6 +1225,7 @@ function Progress() {
                               <span>{percent(ids, state.seen)}%</span>
                             </p>
                             <Squares ids={ids} compact />
+                            <p className="exposure-label">{exposureStatus(ids, state.seen)}</p>
                             <details className="word-groups">
                               <summary>
                                 Usage groups · {ch.cards[0].groups.length}
@@ -1294,9 +1296,7 @@ function ChapterGrid({ source }: { source: string }) {
               <Squares ids={ids} />
               <footer>
                 <span>
-                  {ids.some((id) => state.seen.includes(id))
-                    ? "Partly viewed"
-                    : "Not started"}
+                  {exposureStatus(ids, state.seen)}
                 </span>
                 <ArrowRight size={16} />
               </footer>
@@ -1352,6 +1352,24 @@ function Account() {
     </section>
   );
 }
+function Tour() {
+  const steps = [
+    { title: "Expressions in context", copy: "Read a bilingual example. Save an expression with the bookmark icon; a brief visible dwell records viewing, not mastery.", to: "/learn/flexible-plans?start=1", action: "Explore Everyday Expressions" },
+    { title: "One word, connected uses", copy: "Explore shape through semantic groups and the usage index. Each use has its own bookmark and progress square.", to: "/learn/shape-patterns?item=demo-shape-idea", action: "Explore Core Word Patterns" },
+    { title: "Your personal collection", copy: "Find the expression you saved, try English or Chinese search, then return to its exact location. Nothing saved yet? Bookmark a sample first.", to: "/collection", action: "Open Collection" },
+    { title: "Recall without a score", copy: "Choose Recall, try your own wording, then reveal the reference. Choose Revisit if you want another look. Only viewed samples with a question are eligible.", to: "/review", action: "Try Recall" },
+    { title: "See what you explored", copy: "Inspect chapter squares and My Word Universe. Viewed, reviewed and Revisit remain independent; none is a mastery score.", to: "/progress", action: "Open Progress" },
+  ];
+  return <section className="tour">
+    <Heading title="Explore Wordwise" copy="An optional three-minute path. Follow any step, or explore freely." />
+    <p className="sample-note">Original samples · local demo records · no account required. Opening this guide adds no learning records.</p>
+    <ol className="tour-steps">{steps.map((step, index) => <li key={step.to}>
+      <span className="tour-number">0{index + 1}</span><div><h2>{step.title}</h2><p>{step.copy}</p><Link to={step.to}>{step.action} <ArrowRight size={15} /></Link></div>
+    </li>)}</ol>
+    <Link to="/library">Skip the tour · Open Library</Link>
+    <p className="sample-note">You can reset only these demo records in Account & Settings.</p>
+  </section>;
+}
 function NotFound() {
   return (
     <section>
@@ -1379,6 +1397,7 @@ function App() {
           <Route path="/collection" element={<Collection />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/tour" element={<Tour />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

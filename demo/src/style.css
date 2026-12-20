@@ -1566,3 +1566,15 @@ progress::-moz-progress-bar {
     scroll-behavior: auto !important;
   }
 }
+
+/* Optional portfolio tour: no modal, required sequence or fabricated state. */
+.demo-label a { display:inline-flex; align-items:center; gap:4px; margin-left:12px; font-weight:600; }
+.tour { max-width:820px; margin-inline:auto; }
+.tour-steps { list-style:none; padding:0; margin:26px 0; }
+.tour-steps li { display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--border, #B8C3D4); }
+.tour-number { color:#59667B; font-size:14px; padding-top:4px; }
+.tour-steps h2 { font-size:20px; margin:0 0 6px; }
+.tour-steps p { margin:0 0 12px; color:#59667B; line-height:1.65; }
+.tour-steps a { display:inline-flex; align-items:center; gap:6px; min-height:36px; }
+.exposure-label { color:#59667B; font-size:12px; margin:8px 0; }
+@media (max-width:500px) { .tour-steps li { gap:12px; padding:16px 0; } .tour-steps h2 { font-size:18px; } }

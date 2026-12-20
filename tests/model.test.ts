@@ -84,3 +84,17 @@ test("saved and Revisit are independent; state parsing excludes foreign IDs and 
   assert.equal(percent(["demo-room", "demo-easier"], ["demo-easier"]), 50);
   assert(STORAGE_KEY.startsWith("wordwise-showcase"));
 });
+
+test("exposure status uses exact counts: zero, partial, full, duplicate and foreign IDs", async () => {
+  const { exposureStatus } = await import("../demo/src/model.ts");
+  const ids = ["demo-room", "demo-easier"];
+  assert.equal(exposureStatus(ids, []), "Not started");
+  assert.equal(exposureStatus(ids, ["foreign"]), "Not started");
+  assert.equal(exposureStatus(ids, ["demo-easier"]), "Partly viewed");
+  assert.equal(exposureStatus(ids, ids), "Fully viewed");
+  assert.equal(exposureStatus([...ids, ids[0]], [...ids, ids[0]]), "Fully viewed");
+  assert.equal(exposureStatus([], []), "Not started");
+  // A rounded 100% must not turn a missing item into fully viewed.
+  const large = Array.from({ length: 250 }, (_, n) => String(n));
+  assert.equal(exposureStatus(large, large.slice(1)), "Partly viewed");
+});

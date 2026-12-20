@@ -6,62 +6,63 @@
 
 [![Build and Pages](https://github.com/xunian-lk/Wordwise-Showcase/actions/workflows/pages.yml/badge.svg)](https://github.com/xunian-lk/Wordwise-Showcase/actions/workflows/pages.yml)
 
-**An AI-assisted product-delivery case study:** turning familiar English words into expressions learners can use in context.
+**An expression-learning platform—and an AI-assisted product-delivery case study.** Wordwise connects familiar words to natural expressions, collocations, bilingual contexts and active recall. It addresses a personal learning gap: recognizing vocabulary does not always mean being able to use it in conversation.
 
-[**Explore the interactive demo →**](https://xunian-lk.github.io/Wordwise-Showcase/) · [完整中文介绍](README.zh-CN.md) · [Product decisions](docs/iteration.md) · [Architecture](docs/architecture.md)
+[**Explore the Interactive Demo →**](https://xunian-lk.github.io/Wordwise-Showcase/) · [**Product Case Study**](docs/iteration.md) · [**Production Product — Invitation Only**](https://wordwise-five.vercel.app)
 
-![Wordwise Library rendered with original public demo content](screenshots/library-desktop.jpg)
+[完整中文介绍](README.zh-CN.md) · [Optional three-minute Quick Tour](https://xunian-lk.github.io/Wordwise-Showcase/#/tour)
 
-> **Two clearly separated experiences.** This public showcase runs without an account and uses independently authored samples. The [production product](https://wordwise-five.vercel.app) is an invitation-only private beta. No production corpus, user records, credentials or backend configuration is included here.
+## Project at a glance
 
-## The problem
-
-Recognizing a word does not always make it available in conversation. A learner may know an individual word while struggling with its collocations, sentence patterns, register or meaning in a particular situation.
-
-Wordwise grew from a practical personal-learning need: make expressions, bilingual context and active recall easier to revisit, without turning study into a dashboard of tasks or mastery scores. Its target users are English learners who want to express themselves more naturally in daily, study and workplace situations. This is a product hypothesis developed through hands-on use and iteration; no market survey, interview programme or learning-outcome study is claimed.
-
-## The experience
-
-| Module                   | What it helps a learner do                                                                                                                          |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Everyday Expressions** | Build useful expressions from recognizable daily situations.                                                                                        |
-| **Core Word Patterns**   | Connect a familiar word to collocations, sentence patterns and semantic groups.                                                                     |
-| **Review**               | Revisit seen items with **Refresh**, or retrieve them through **Recall**.                                                                           |
-| **Collection**           | Save individual expressions, search in English or Chinese, and return to the exact item.                                                            |
-| **Progress**             | See chapter coverage and **My Word Universe**, without equating browsing with mastery.                                                              |
-| **Account**              | In production: email OTP, invitation-based access and personal cross-device sync. In this demo: a clearly labelled local session and reset control. |
-
-## Verified production baseline
-
-**Wordwise V1.2.3 is released.** The following figures describe the private production knowledge base, verified through the actual content service and historical release records:
+**Production V1.2.3 is released.** These figures come from actual content validation and release records and describe the private product:
 
 | Learning modules | Chapters | Independent items | Bilingual example pairs | Static review questions |
-| :--------------: | :------: | :---------------: | :---------------------: | :---------------------: |
-|      **2**       | **165**  |     **2,465**     |        **4,605**        |         **787**         |
+| :---: | :---: | :---: | :---: | :---: |
+| **2** | **165** | **2,465** | **4,605** | **787** |
 
-The private beta has a **20-member invitation capacity**, excluding administrator and test accounts. This is a configured limit, **not a claim of 20 acquired or active users**. No revenue, growth or measured learning improvement is claimed.
+**20-seat invitation-only beta** is a configured capacity excluding administrator/test accounts—not a claim of 20 acquired or active users.
 
-The public demo contains **2 modules, 4 units, 8 cards, 16 items, 28 bilingual example pairs and 6 questions**. These small original samples are separate from the production figures above.
+**Public Showcase V1.1 is separate:** 2 modules, 4 units, 8 cards, 16 original items, 28 bilingual example pairs and 6 questions. No account or production connection is required. No textbook package or real user record is included.
 
-## A closer look
+## My role
 
-All images below are **actual browser renders with original demo content and isolated demo records**. They contain no production learning materials or personal accounts.
+I owned the product problem, positioning, information architecture, interaction design, knowledge granularity, priorities, scope boundaries, acceptance criteria and release decisions. GPT and Codex assisted analysis, design exploration, content workflows, implementation, debugging and validation. I decomposed tasks, reviewed alternatives and tested the experience before authorizing releases; **I do not claim to have hand-written every line of code.**
 
-| Contextual learning                                                                     | Active recall                                                                     |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [![Learning Path](screenshots/learning-desktop.jpg)](screenshots/learning-desktop.jpg)  | [![Recall](screenshots/recall-desktop.jpg)](screenshots/recall-desktop.jpg)       |
-| Saved expressions                                                                       | Knowledge progress                                                                |
-| [![Collection](screenshots/collection-desktop.jpg)](screenshots/collection-desktop.jpg) | [![Progress](screenshots/progress-desktop.jpg)](screenshots/progress-desktop.jpg) |
+My background combines undergraduate study in Information and Computing Science with master's study in Educational Psychology at The University of Queensland. This case supports my applications for **AI Product Manager** and **AI Presales / Solutions** roles through evidence of product judgment, technical understanding and delivery ownership.
 
-[View the complete screenshot gallery, including mobile, core-word groups and Account →](docs/screenshots.md)
+Wordwise is **AI-assisted product development**, not an AI-native application with a runtime LLM. No market survey, interview programme, revenue, adoption growth or learning-outcome study is claimed.
 
-## My role and how AI was used
+## Live demo
 
-I owned the product problem, positioning, information architecture, interaction decisions, structured knowledge requirements, technical trade-offs, scope control, acceptance criteria and release decisions.
+![Actual Wordwise Library with original demo content](screenshots/library-desktop.jpg)
 
-GPT and Codex assisted with analysis, content workflows, implementation, debugging and validation. I directed and reviewed the work through explicit constraints, staged acceptance and repeated product use. **This is AI-assisted product development; I do not claim to have hand-written every line of code.** The running product uses authored content and deterministic learning logic, with no runtime LLM integration.
+Start anywhere, or follow the optional [Quick Tour](https://xunian-lk.github.io/Wordwise-Showcase/#/tour):
 
-[Product design](docs/product-design.md) · [Four iteration cases](docs/iteration.md) · [Acceptance and evidence boundaries](docs/acceptance.md)
+1. Read contextual expressions in **Everyday Expressions**, then explore connected uses in **Core Word Patterns**.
+2. Bookmark an independent item and find it in **Collection**; search in English or Chinese and return to the exact item.
+3. Try **Recall** after reading, reveal the reference, and optionally add **Revisit**. Answers are not graded.
+4. Inspect **Progress** and **My Word Universe**. Viewed means encountered, reviewed means revisited, and neither means mastered.
+
+Learning dwell, bookmarks and review actions create only your own local demo state. Opening the tour adds no records. **Account & Settings → Reset demo data** resets only that state.
+
+| Contextual learning | Recall without a score |
+| --- | --- |
+| [![Learning Path](screenshots/learning-desktop.jpg)](screenshots/learning-desktop.jpg) | [![Recall](screenshots/recall-desktop.jpg)](screenshots/recall-desktop.jpg) |
+
+[Actual screenshot gallery, including mobile →](docs/screenshots.md) · [90秒中文版演示脚本](docs/demo-script.md)
+
+## Product decisions & AI collaboration
+
+[Four documented decisions](docs/iteration.md) use the same structure: problem → options → decision → trade-off → implementation → evidence → limitations.
+
+- **Expressions rather than word counts:** independent usable items support learning, bookmarks and review.
+- **Manual files to authorized delivery:** simplify first use while separating private content from the public frontend.
+- **Single-device to local-first continuity:** preserve responsive local actions and isolate account records.
+- **Feature subtraction:** reduce technical clutter while retaining groups, indexes, progress and accessible navigation.
+
+[AI collaboration cases](docs/ai-collaboration.md) distinguish my requirements and decisions, AI assistance, executed checks and the result. Evidence includes content-contract checks, an authorization/revocation issue and the local-to-release V1.2.3 UI process. No unmeasured efficiency or satisfaction uplift is asserted.
+
+[Product design](docs/product-design.md) · [Acceptance and evidence boundaries](docs/acceptance.md)
 
 ## Architecture with a purpose
 

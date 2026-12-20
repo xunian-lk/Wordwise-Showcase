@@ -162,3 +162,10 @@ export const chapterItems = (id: string) =>
   items.filter((i) => i.chapter.id === id).map((i) => i.item.id);
 export const sourceItems = (id: string) =>
   items.filter((i) => i.chapter.source === id).map((i) => i.item.id);
+
+/** Exposure status uses actual unique counts, never rounded percentages. */
+export function exposureStatus(ids: string[], seen: string[]) {
+  const eligible = new Set(ids), viewed = new Set(seen);
+  const count = [...eligible].filter(id => viewed.has(id)).length;
+  return count === 0 ? "Not started" : count === eligible.size ? "Fully viewed" : "Partly viewed";
+}
