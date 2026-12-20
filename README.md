@@ -26,9 +26,7 @@
 
 ## My role
 
-I owned the product problem, positioning, information architecture, interaction design, knowledge granularity, priorities, scope boundaries, acceptance criteria and release decisions. GPT and Codex assisted analysis, design exploration, content workflows, implementation, debugging and validation. I decomposed tasks, reviewed alternatives and tested the experience before authorizing releases; **I do not claim to have hand-written every line of code.**
-
-Wordwise is **AI-assisted product development**, not an AI-native application with a runtime LLM. No market survey, interview programme, revenue, adoption growth or learning-outcome study is claimed.
+As the founder and independent product owner of Wordwise, I was responsible for requirements analysis, product positioning, information architecture, knowledge-system design, interaction design and feature planning. I led core product decisions on knowledge-item granularity, learning mechanisms, cloud synchronization and invitation-based access. Throughout development, I collaborated with ChatGPT and Codex on solution exploration, technical implementation and testing, while owning requirements decomposition, trade-offs, experience reviews, iterative refinement and release decisions—taking the product from concept to production.
 
 ## Live demo
 
